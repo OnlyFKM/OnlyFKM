@@ -2,7 +2,7 @@
 
 const CONFIG_POR_DEFECTO = {
   // Cambia cuando la configuración guardada de versiones anteriores ya no sirve (ver cargarConfig).
-  version: 5,
+  version: 6,
 
   // "enlace": se abre el enlace directo del cliente (columna "enlace") y se hacen los pasos de pasosEnlace.
   // "url": cada búsqueda es una URL directa construida con una plantilla.
@@ -71,6 +71,11 @@ const CONFIG_POR_DEFECTO = {
   clientes: typeof CLIENTES_INICIALES !== "undefined" ? CLIENTES_INICIALES : require("./clientes.js").CLIENTES_INICIALES
 };
 
+// Códigos de los clientes añadidos a la lista integrada en cada versión de la configuración (ver cargarConfig).
+const CLIENTES_NUEVOS_POR_VERSION = {
+  6: ["A28046316"] // EMPRESA MUNICIPAL DE TRANSPORTES DE MADRID
+};
+
 async function cargarConfig() {
   // Se usa storage.local: storage.sync limita cada elemento a 8 KB y la lista de clientes no cabe.
   let { config } = await chrome.storage.local.get("config");
@@ -84,6 +89,18 @@ async function cargarConfig() {
     // Los pasos del enlace directo de versiones anteriores pasan a Filtros → Referencia → Buscar → abrir el resultado.
     const { pasosEnlace, ...resto } = config;
     config = { ...resto, version: 5 };
+  }
+  if (config && Array.isArray(config.clientes)) {
+    // Clientes que se han ido añadiendo a la lista integrada: se suman a la lista guardada en la versión en la que
+    // aparecieron, sin tocar los que el usuario haya cambiado y sin recuperar los que haya borrado.
+    const codigos = new Set(config.clientes.map((c) => String(c.codigo || "").toUpperCase()));
+    const nuevos = Object.entries(CLIENTES_NUEVOS_POR_VERSION)
+      .filter(([version]) => (config.version || 0) < Number(version))
+      .flatMap(([, lista]) => lista)
+      .filter((codigo) => !codigos.has(codigo))
+      .map((codigo) => CONFIG_POR_DEFECTO.clientes.find((c) => c.codigo === codigo))
+      .filter(Boolean);
+    if (nuevos.length) config = { ...config, clientes: [...config.clientes, ...nuevos] };
   }
   const resultado = { ...CONFIG_POR_DEFECTO, ...(config || {}) };
   // La URL de ejemplo de versiones anteriores equivale a no tener URL.
@@ -156,6 +173,13 @@ function buscarClientePorPatron(ref, clientes) {
   return null;
 }
 
+// Referencia de un caso (la amenaza seguida de su número de caso, p. ej. A28046316-D-132-0001):
+// se busca la amenaza a la que pertenece (A28046316-D-132). El resto de referencias no cambian.
+function referenciaDeAmenaza(ref) {
+  const m = String(ref).match(/^(.*[^\W_]-[A-Za-z]+-\d+)-\d{4}$/);
+  return m ? m[1] : ref;
+}
+
 function separarReferencias(texto) {
   return String(texto)
     .split(/[\s,;]+/)
@@ -176,7 +200,8 @@ function analizarTexto(texto, config) {
   const vistos = new Set();
   let clienteActual = null;
 
-  const anadir = (ref, cliente) => {
+  const anadir = (original, cliente) => {
+    const ref = referenciaDeAmenaza(original);
     const clave = `${cliente ? cliente.nombre : ""}\u0000${ref}`;
     if (vistos.has(clave)) return;
     vistos.add(clave);
@@ -268,6 +293,7 @@ if (typeof module !== "undefined") {
   module.exports = {
     CONFIG_POR_DEFECTO,
     analizarTexto,
+    referenciaDeAmenaza,
     buscarClientePorCodigo,
     tipoDeReferencia,
     construirEnlace,

@@ -145,6 +145,7 @@ const CLIENTES_INICIALES = [
   {"nombre": "Club Atletico de Madrid Sad", "valor": "", "alias": "", "codigo": "ATMCF", "patron": "", "enlace": "https://cybersecurity.telefonica.com/security-service/tenants/1/socs/1/clients/3372/units/ATMCF"},
   {"nombre": "Colbun S.A.", "valor": "", "alias": "", "codigo": "COLBUN", "patron": "", "enlace": "https://cybersecurity.telefonica.com/security-service/tenants/1/socs/4/clients/7977/units/COLBUN"},
   {"nombre": "Cruz Roja", "valor": "", "alias": "", "codigo": "CRJ", "patron": "", "enlace": "https://cybersecurity.telefonica.com/security-service/tenants/1/socs/1/clients/1427/units/CRJ"},
+  {"nombre": "EMPRESA MUNICIPAL DE TRANSPORTES DE MADRID", "valor": "", "alias": "", "codigo": "A28046316", "patron": "", "enlace": "https://cybersecurity.telefonica.com/security-service/tenants/1/socs/1/clients/8713/units/A28046316"},
   {"nombre": "Enagas", "valor": "", "alias": "", "codigo": "ENA", "patron": "", "enlace": "https://cybersecurity.telefonica.com/security-service/tenants/1/socs/1/clients/1003/units/ENA"},
   {"nombre": "Frigorificos Unidos", "valor": "", "alias": "", "codigo": "FRIUSA", "patron": "", "enlace": "https://cybersecurity.telefonica.com/security-service/tenants/1/socs/1/clients/10078/units/FRIUSA"},
   {"nombre": "Gestamp", "valor": "", "alias": "", "codigo": "GMT", "patron": "", "enlace": "https://cybersecurity.telefonica.com/security-service/tenants/1/socs/1/clients/1480/units/GMT"},

@@ -110,9 +110,11 @@ Si prefieres que funcione desde cualquier pestaña, pon la URL en Opciones.
 
 ### 2. Clientes
 
-La extensión trae **174 clientes** con su código y su enlace directo, en `clientes.js`:
+La extensión trae **175 clientes** con su código y su enlace directo, en `clientes.js`:
 los 135 de `referencias.xlsx` que tienen enlace en el buscador del equipo, más 39 que solo estaban en el buscador
-(Inditex, Enagas, Telxius…). Los 33 del Excel sin enlace (Cabildos, Consells, MSF Belgium/France/Netherlands,
+(Inditex, Enagas, Telxius…) y EMPRESA MUNICIPAL DE TRANSPORTES DE MADRID (`A28046316`). Los clientes que se añaden
+a la lista integrada en una versión nueva se suman solos a la lista guardada en Opciones, sin tocar los cambios del
+usuario. Los 33 del Excel sin enlace (Cabildos, Consells, MSF Belgium/France/Netherlands,
 Telefonica Corporativo…) no están: sus referencias aparecen como *sin cliente*. Para añadir uno, en Opciones → Clientes
 pon su nombre, código y enlace (`https://cybersecurity.telefonica.com/security-service/tenants/1/socs/…/clients/…/units/CÓDIGO`).
 
@@ -139,7 +141,12 @@ ABAI-12345 TEFCORP-2024-002
 INC-SERGAS-778
 BANK; 12345          ← si la referencia no lleva el código, escribe CLIENTE; REFERENCIA (vale el nombre o el código)
 Pérez Llorca: 777
+A28046316-D-132-0001 ← referencia de un caso: se busca y abre su amenaza, A28046316-D-132
 ```
+
+Las **referencias de caso** (la amenaza seguida del número de caso, como `CARR-D-213063-0001`) se convierten en la
+referencia de su amenaza (`CARR-D-213063`) para filtrar y abrirla. Si se pega la misma amenaza con y sin número de
+caso, se abre una sola vez.
 
 Antes de abrir verás la lista de referencias detectadas. Puedes cambiar el cliente de cualquiera o quitarla.
 Las que no tengan cliente salen en rojo. Al pulsar **Abrir** se abren todas las demás; las que no tienen cliente se quedan
