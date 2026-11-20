@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía rápida · Buscador de referencias</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "DejaVu Sans", sans-serif; color: #1f2a3a; font-size: 10.6pt; line-height: 1.45; }
+  b, strong { color: #14233c; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; background: #eef1f5; padding: 1px 4px; border-radius: 3px; }
+
+  .pagina { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; padding: 22mm 22mm 24mm 22mm; }
+  .pagina:last-child { page-break-after: auto; }
+
+  /* Portada */
+  .portada { padding: 0; background: #031836 url("imagenes/portada.jpg") center / cover no-repeat; color: #fff; }
+  .portada .logo { position: absolute; left: 15mm; top: 29mm; width: 42.5mm; }
+  .portada .bloque { position: absolute; left: 15mm; top: 138mm; width: 112mm; }
+  .portada .antetitulo { font-weight: bold; font-size: 10.5pt; letter-spacing: .4px; color: #c9d8ff; }
+  .portada h1 { font-size: 27pt; line-height: 1.18; margin: 9mm 0 7mm; color: #fff; }
+  .portada .subtitulo { font-size: 12pt; line-height: 1.5; color: #dbe5f5; }
+  .portada .pie { position: absolute; left: 15mm; top: 236mm; font-size: 9.6pt; color: #dbe5f5; line-height: 2.1; }
+
+  /* Cabecera de fase */
+  .fase { display: flex; align-items: center; gap: 8px; font-size: 8.4pt; font-weight: bold; color: #5d6b80; letter-spacing: .3px; }
+  .fase::before { content: ""; width: 4px; height: 17px; border-radius: 2px; background: #0b6cf0; }
+  h2 { font-size: 17.5pt; color: #14233c; margin: 5mm 0 0; padding-bottom: 5mm; border-bottom: 1px solid #d7deea; }
+
+  /* Pasos */
+  .paso { display: grid; grid-template-columns: 11mm 1fr; column-gap: 5mm; margin-top: 7mm; }
+  .num { width: 9.5mm; height: 9.5mm; border-radius: 2px; background: #0b6cf0; color: #fff; font-weight: bold; font-size: 11pt;
+         display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .paso h3 { font-size: 12pt; color: #14233c; margin: 0 0 1.5mm; }
+  .paso p { margin: 0 0 1.5mm; }
+  .paso ul, .paso ol { margin: 1mm 0 1.5mm; padding-left: 5mm; }
+  .paso li { margin: 0.6mm 0; }
+
+  /* Capturas */
+  figure { margin: 4.5mm 0 0; text-align: center; }
+  figure img { max-width: 100%; border: 1px solid #d3dae6; border-radius: 4px; display: block; margin: 0 auto; }
+  figcaption { font-size: 8.4pt; color: #6b7789; margin-top: 2.5mm; }
+
+  /* Avisos */
+  .aviso { margin-top: 7mm; padding: 4.5mm 5.5mm; border-radius: 0 6px 6px 0; background: #e9f1fc; border-left: 5px solid #0b6cf0; }
+  .aviso .titulo { font-size: 8.6pt; font-weight: bold; color: #14233c; letter-spacing: .3px; margin-bottom: 1.5mm; }
+  .aviso p { margin: 0; }
+  .aviso p + p { margin-top: 1.5mm; }
+  .aviso.rojo { background: #fcebea; border-left-color: #d32f2f; }
+  .aviso.rojo .titulo { color: #b3261e; }
+  .aviso ul { margin: 1mm 0 0; padding-left: 5mm; }
+
+  /* Tabla de incidencias */
+  table.problemas { width: 100%; border-collapse: collapse; margin-top: 5mm; font-size: 9.2pt; }
+  table.problemas th { text-align: left; background: #14233c; color: #fff; padding: 2.2mm 3mm; font-size: 8.6pt; }
+  table.problemas td { padding: 2.4mm 3mm; border-bottom: 1px solid #dfe5ee; vertical-align: top; }
+  table.problemas tr:nth-child(even) td { background: #f5f8fc; }
+  table.problemas td:first-child { font-weight: bold; color: #14233c; width: 33%; }
+
+  .pie-pagina { position: absolute; left: 22mm; right: 22mm; bottom: 12mm; border-top: 1px solid #dfe5ee; padding-top: 2.5mm;
+                display: flex; justify-content: space-between; font-size: 8pt; color: #6b7789; }
+
+  /* Texto justificado (párrafos, listas, avisos y explicaciones de la tabla); títulos y pies de figura no */
+  .paso p, .paso li, .aviso p, .aviso li, table.problemas td + td { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+  code.linea { display: block; text-align: left; padding: 1.5mm 3mm; word-break: break-all; }
+  .dos-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 6mm; align-items: start; }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<section class="pagina portada">
+  <img class="logo" src="imagenes/logo.png" alt="Telefónica">
+  <div class="bloque">
+    <div class="antetitulo">PROCEDIMIENTO INTERNO | GUÍA RÁPIDA</div>
+    <h1>Buscador de referencias</h1>
+    <div class="subtitulo">Apertura automática de amenazas de la Plataforma<br>Ciberseguridad a partir de sus referencias</div>
+  </div>
+  <div class="pie">20.11.2026&nbsp;&nbsp;|&nbsp;&nbsp;Guía de instalación y utilización<br>Versión Buscador de referencias 1.1.0</div>
+</section>
+
+<!-- FASE 01 · INSTALACIÓN -->
+<section class="pagina">
+  <div class="fase">FASE 01 | INSTALACIÓN</div>
+  <h2>Instalar la extensión en el navegador</h2>
+
+  <div class="paso">
+    <div class="num">1</div>
+    <div>
+      <h3>Cargar la extensión en Chrome o Edge</h3>
+      <p>Descomprimir el paquete y copiar la carpeta <b>buscador-referencias</b> a una ubicación fija (no borrarla ni moverla
+      después). Abrir <b>chrome://extensions</b> (o <b>edge://extensions</b>), activar el <b>Modo de desarrollador</b>, pulsar
+      <b>Cargar descomprimida</b> y seleccionar la carpeta <b>buscador-referencias</b>.</p>
+      <figure>
+        <img src="imagenes/extensiones.png" style="width:150mm">
+        <figcaption>Modo de desarrollador, botón «Cargar descomprimida» y extensión instalada.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="num">2</div>
+    <div>
+      <h3>Fijar el icono en la barra del navegador</h3>
+      <p>Pulsar el icono del puzle de la barra del navegador y fijar <b>Buscador de referencias</b> con la chincheta.
+      Al pulsar el icono se abre la ventana donde se pegan las referencias.</p>
+    </div>
+  </div>
+
+  <div class="aviso">
+    <div class="titulo">ACTUALIZAR A UNA VERSIÓN NUEVA</div>
+    <p>Sustituir los archivos de la carpeta <b>buscador-referencias</b> por los de la versión nueva y, en la página de
+    extensiones, pulsar el botón de recargar (⟳) de la extensión. Así se conserva la configuración, y los clientes
+    nuevos de la versión se añaden solos a la lista.</p>
+    <p>Si se prefiere <b>Quitar</b> la versión anterior y cargar la nueva, se borra su configuración: si se había cambiado
+    algo, exportarlo antes desde <b>Importar / exportar</b>, y volver a pulsar <b>Guardar</b> para dar el permiso (paso 3).</p>
+  </div>
+
+  <div class="pie-pagina"><span>2026 © Telefónica Cybersecurity &amp; Cloud Tech&nbsp;&nbsp;|&nbsp;&nbsp;Procedimiento interno</span><span>2 / 8</span></div>
+</section>
+
+<!-- FASE 01 · PERMISOS -->
+<section class="pagina">
+  <div class="fase">FASE 01 | INSTALACIÓN</div>
+  <h2>Dar acceso a la extensión al portal</h2>
+
+  <div class="paso">
+    <div class="num">3</div>
+    <div>
+      <h3>Guardar la configuración y aceptar el permiso</h3>
+      <p>Clic derecho sobre el icono → <b>Opciones</b> (o el enlace <b>Configuración</b> de la ventana de la extensión) y pulsar
+      <b>Guardar</b>. El navegador pide permiso para acceder a <b>cybersecurity.telefonica.com</b> y al resto de
+      <b>telefonica.com</b>: pulsar <b>Permitir</b>. Solo hay que hacerlo la primera vez.</p>
+      <p>Si falta el permiso, la ventana de la extensión lo indica en rojo con el botón <b>Permitir acceso</b> y no deja
+      abrir las referencias hasta concederlo.</p>
+      <figure>
+        <img src="imagenes/permiso.png" style="width:78mm">
+        <figcaption>Aviso de permiso pendiente con el botón «Permitir acceso».</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="aviso">
+    <div class="titulo">PERMISO DE DEPURACIÓN Y BARRA AMARILLA</div>
+    <p>La tabla de amenazas del portal solo responde a un clic de ratón real. Para hacerlo, la extensión usa el permiso de
+    <b>depuración</b> del navegador: durante el clic aparece arriba un momento la barra
+    <b>«Buscador de referencias ha empezado a depurar este navegador»</b>.</p>
+    <p>La barra <b>se quita sola</b>: no hay que pulsar <b>Cancelar</b> (si se pulsa mientras trabaja, se interrumpe el clic).
+    Antes de lanzar las búsquedas, cerrar las herramientas de desarrollador (F12) si están abiertas en el portal.</p>
+  </div>
+
+  <div class="aviso">
+    <div class="titulo">OPCIONAL · OCULTAR LA BARRA DEL TODO</div>
+    <p>Cerrar el navegador, clic derecho en su acceso directo → <b>Propiedades</b> → en <b>Destino</b>, añadir al final, tras
+    las comillas, un espacio y <code>--silent-debugger-extension-api</code>, y abrir el navegador siempre desde ese acceso directo.
+    Con esta opción tampoco se avisaría si otra extensión usara la depuración.</p>
+  </div>
+
+  <div class="pie-pagina"><span>2026 © Telefónica Cybersecurity &amp; Cloud Tech&nbsp;&nbsp;|&nbsp;&nbsp;Procedimiento interno</span><span>3 / 8</span></div>
+</section>
+
+<!-- FASE 02 · USO -->
+<section class="pagina">
+  <div class="fase">FASE 02 | BÚSQUEDA</div>
+  <h2>Pegar las referencias y lanzar la búsqueda</h2>
+
+  <div class="paso">
+    <div class="num">4</div>
+    <div>
+      <h3>Activar Digital Risk Protection en el portal</h3>
+      <p>Iniciar sesión en la <b>Plataforma Ciberseguridad</b> y dejar activado el modo <b>Digital Risk Protection</b>
+      (selector lateral «DRP»). La extensión no cambia de modo: entra en cada cliente con el modo que esté activo.</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="num">5</div>
+    <div>
+      <div class="dos-col">
+        <div>
+          <h3>Pegar las referencias</h3>
+          <p>Pulsar el icono de la extensión y pegar las referencias, una por línea o separadas por espacios o comas
+          (p. ej. <code>CARR-D-213114</code>).</p>
+          <p>Debajo aparece cada referencia con el <b>cliente detectado</b> por su código (por ejemplo, <code>CARR</code> es
+          Carrefour). Se puede cambiar el cliente de cualquiera o quitarla con <b>✕</b>.</p>
+          <p>También se pueden pegar <b>referencias de caso</b> (<code>A28046316-D-132-0001</code>): se busca y se abre su
+          amenaza (<code>A28046316-D-132</code>).</p>
+          <p>Las referencias cuyo cliente no se reconoce salen en <b>rojo</b> con «— elige cliente —»: no se abren salvo que
+          se elija su cliente a mano.</p>
+        </div>
+        <figure style="margin-top:0">
+          <img src="imagenes/popup.png" style="width:64mm">
+          <figcaption>Referencias pegadas (una de ellas de caso), cliente detectado y botón «Abrir».</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="num">6</div>
+    <div>
+      <h3>Pulsar «Abrir N pestaña(s)»</h3>
+      <p>La extensión empieza a abrir las referencias y la ventana se cierra. A partir de aquí todo es automático
+      (ver página siguiente).</p>
+    </div>
+  </div>
+
+  <div class="pie-pagina"><span>2026 © Telefónica Cybersecurity &amp; Cloud Tech&nbsp;&nbsp;|&nbsp;&nbsp;Procedimiento interno</span><span>4 / 8</span></div>
+</section>
+
+<!-- FASE 02 · QUÉ HACE -->
+<section class="pagina">
+  <div class="fase">FASE 02 | BÚSQUEDA</div>
+  <h2>Qué hace la extensión con cada referencia</h2>
+
+  <div class="paso">
+    <div class="num">7</div>
+    <div>
+      <h3>Apertura automática de la amenaza</h3>
+      <p>Para cada referencia, una detrás de otra y con su pestaña delante:</p>
+      <ol>
+        <li>Abre el <b>Listado de amenazas</b> del cliente con su enlace directo.</li>
+        <li>Despliega <b>Filtros</b> y escribe la referencia de la amenaza en el campo <b>Referencia</b> (sin el número
+        de caso, si se pegó una referencia de caso).</li>
+        <li>Pulsa <b>Buscar</b>.</li>
+        <li>Pulsa la <b>fila de la amenaza</b> cuya referencia coincide exactamente (<code>CARR-D-21311</code> no abre
+        <code>CARR-D-213114</code>). Nunca pulsa el enlace del caso de la columna <b>Casos</b> (<code>…-0001</code>).</li>
+      </ol>
+      <figure>
+        <img src="imagenes/portal.png" style="width:150mm">
+        <figcaption>Modo DRP activo, «Filtros», campo «Referencia», «Buscar» y fila de la amenaza que se abre (sin el enlace del caso).</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="aviso rojo">
+    <div class="titulo">NO USAR EL NAVEGADOR MIENTRAS TRABAJA</div>
+    <p>Las referencias se procesan <b>una a una con su pestaña delante</b> (unos 5-10 segundos cada una): el navegador
+    «duerme» las pestañas que no se ven y el portal no termina de responder en ellas. Cambiar de pestaña o hacer clic en
+    la página mientras trabaja puede hacer que alguna referencia no se abra.</p>
+  </div>
+
+  <div class="pie-pagina"><span>2026 © Telefónica Cybersecurity &amp; Cloud Tech&nbsp;&nbsp;|&nbsp;&nbsp;Procedimiento interno</span><span>5 / 8</span></div>
+</section>
+
+<!-- FASE 03 · RESULTADO -->
+<section class="pagina">
+  <div class="fase">FASE 03 | RESULTADO</div>
+  <h2>Comprobar el resultado</h2>
+
+  <div class="paso">
+    <div class="num">8</div>
+    <div>
+      <h3>Revisar las pestañas abiertas</h3>
+      <p>Al terminar queda <b>una pestaña por referencia</b> con la ficha de su amenaza abierta, lista para revisar.
+      Si alguna referencia falla (por ejemplo, porque el portal tardó en cargar), la extensión cierra esa pestaña y
+      <b>la reintenta una vez</b> desde el principio de forma automática.</p>
+      <p>Si aun así alguna pestaña se queda en el listado de amenazas, abrir esa amenaza a mano.</p>
+    </div>
+  </div>
+
+  <div class="aviso">
+    <div class="titulo">REFERENCIAS SIN CLIENTE</div>
+    <p>No se abren y se quedan en el cuadro de texto de la extensión para la próxima vez que se abra. Se pueden lanzar de
+    nuevo escribiendo el cliente delante (<code>BANK; 12345</code> o <code>Carrefour: 12345</code>) o añadiendo el cliente
+    en la configuración (paso 10).</p>
+  </div>
+
+  <table class="problemas">
+    <tr><th>Situación</th><th>Qué hacer</th></tr>
+    <tr><td>Referencia en rojo «— elige cliente —»</td><td>Su código no está en la lista de clientes. No están, por no tener enlace directo:
+      Cabildos, Consells Insulars, MSF Belgium/France/Netherlands, Telefonica Corporativo (TEFCORP), Banco de España, entre otros.
+      Elegir el cliente a mano o añadirlo con su enlace (paso 10).</td></tr>
+    <tr><td>El botón «Abrir» está desactivado y aparece «Permitir acceso»</td><td>Falta el permiso sobre el portal: pulsar
+      <b>Permitir acceso</b> o <b>Guardar</b> en la configuración (paso 3).</td></tr>
+    <tr><td>Una pestaña se queda en el listado sin entrar en la amenaza</td><td>La referencia puede no existir en ese cliente o el portal
+      tardó demasiado. Comprobarla a mano. Si pasa a menudo, subir la <b>Espera entre pasos</b> (paso 11).</td></tr>
+    <tr><td>Aparece la barra «ha empezado a depurar este navegador»</td><td>Es normal: se quita sola. No pulsar <b>Cancelar</b>.</td></tr>
+    <tr><td>Se abre otro modo distinto de DRP</td><td>Activar <b>Digital Risk Protection</b> en el portal antes de lanzar la extensión (paso 4).</td></tr>
+  </table>
+
+  <div class="pie-pagina"><span>2026 © Telefónica Cybersecurity &amp; Cloud Tech&nbsp;&nbsp;|&nbsp;&nbsp;Procedimiento interno</span><span>6 / 8</span></div>
+</section>
+
+<!-- FASE 04 · OPCIONES (1) -->
+<section class="pagina">
+  <div class="fase">FASE 04 | OPCIONES</div>
+  <h2>Configuración de la extensión</h2>
+
+  <div class="paso">
+    <div class="num">9</div>
+    <div>
+      <h3>Modo de búsqueda y pasos en el portal</h3>
+      <p>Viene configurada y no hay que cambiar nada. El modo <b>Con el enlace directo de cada cliente</b> abre la pantalla
+      <code>/threats/threats</code> (listado de amenazas) y hace los pasos <b>Filtros → Referencia → Buscar → abrir el
+      resultado</b>. Si el portal cambiase algún nombre, se ajusta aquí sin tocar código.</p>
+      <figure>
+        <img src="imagenes/opciones.png" style="width:160mm">
+        <figcaption>Pantalla que se abre en cada cliente y pasos que se hacen con cada referencia.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="pie-pagina"><span>2026 © Telefónica Cybersecurity &amp; Cloud Tech&nbsp;&nbsp;|&nbsp;&nbsp;Procedimiento interno</span><span>7 / 8</span></div>
+</section>
+
+<!-- FASE 04 · OPCIONES (2) -->
+<section class="pagina">
+  <div class="fase">FASE 04 | OPCIONES</div>
+  <h2>Clientes y otras opciones</h2>
+
+  <div class="paso">
+    <div class="num">10</div>
+    <div>
+      <h3>Lista de clientes</h3>
+      <p>Incluye <b>175 clientes</b> con su <b>código</b> (la parte de la referencia que indica el cliente: <code>CARR</code>-D-213114)
+      y su <b>enlace directo</b> al portal. El cuadro de búsqueda filtra la lista. Para añadir un cliente: <b>+ Añadir cliente</b>,
+      rellenar nombre, código y enlace, y pulsar <b>Guardar</b>. El enlace tiene esta forma:</p>
+      <p><code class="linea">https://cybersecurity.telefonica.com/security-service/tenants/1/socs/…/clients/…/units/CÓDIGO</code></p>
+      <figure>
+        <img src="imagenes/clientes.png" style="width:100mm">
+        <figcaption>Clientes filtrados por «carr»: nombre, código en la referencia y enlace.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="num">11</div>
+    <div>
+      <h3>Clic real, una a una y tiempos</h3>
+      <ul>
+        <li><b>Abrir el resultado con un clic de ratón real</b>: necesario para que el portal abra la amenaza. Mantener activado.</li>
+        <li><b>Procesar las referencias una a una</b>: recomendado. Desactivado, se abren todas a la vez (más rápido, menos fiable).</li>
+        <li><b>Espera entre pasos</b>: subirla (p. ej. a 2500 ms) si el portal va lento.</li>
+        <li><b>Importar / exportar</b>: copia la configuración de Chrome a Edge (o a otro equipo).</li>
+      </ul>
+      <figure>
+        <img src="imagenes/casillas.png" style="width:112mm">
+        <figcaption>Opciones de clic real y de procesado una a una.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="aviso rojo">
+    <div class="titulo">IMPORTANTE · ALCANCE</div>
+    <p>La extensión solo automatiza <b>la apertura de las amenazas</b> a partir de sus referencias. La revisión, la valoración
+    y la notificación se realizan igual que hasta ahora. No envía información fuera del portal: todo se hace en el propio navegador.</p>
+  </div>
+
+  <div class="pie-pagina"><span>2026 © Telefónica Cybersecurity &amp; Cloud Tech&nbsp;&nbsp;|&nbsp;&nbsp;Procedimiento interno</span><span>8 / 8</span></div>
+</section>
+
+</body>
+</html>

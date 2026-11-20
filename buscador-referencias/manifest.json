@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Buscador de referencias",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Pega varias referencias de distintos clientes y ábrelas en el portal, una pestaña por referencia.",
   "action": {
     "default_title": "Buscar referencias",
