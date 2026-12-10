@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Salto de páginas",
+  "version": "1.0.0",
+  "description": "Añade un campo 'Ir a página' a los paginadores tipo '67 de 196' y salta automáticamente.",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["interceptor.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
