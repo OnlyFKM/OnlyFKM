@@ -1,0 +1,7 @@
+.sp-box{display:inline-flex;align-items:center;gap:4px;margin:0 10px;font:12px sans-serif;vertical-align:middle}
+.sp-box input[type=number]{width:56px;padding:2px 4px;border:1px solid #bbb;border-radius:3px;font:inherit}
+.sp-box button{padding:2px 8px;border:1px solid #bbb;border-radius:3px;background:#eee;cursor:pointer;font:inherit}
+.sp-box button:hover{background:#ddd}
+.sp-box input[type=checkbox]{margin:0}
+.sp-box label{display:inline-flex;align-items:center;gap:2px;color:#555;cursor:pointer}
+.sp-box .sp-msg{color:#555;min-width:90px}
