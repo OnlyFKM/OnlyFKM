@@ -1,4 +1,4 @@
-// Detecta paginadores del tipo "67 de 196" con botones "<" y ">" y añade
+// Detecta en Shodan los paginadores del tipo "67 de 196" con botones "<" y ">" y añade
 // un campo "Ir a página" que salta automáticamente.
 (() => {
   const LABEL_RE = /^\s*(\d+)\s*(?:de|of|\/)\s*(\d+)\s*$/i;
@@ -144,7 +144,7 @@
     box.innerHTML = `
       <input type="number" min="1" placeholder="Pág." title="Ir a página">
       <button type="button" class="sp-go">Ir</button>
-      <label title="Reescribe la petición para saltar de una vez. Si la web no lo admite, vuelve a los clics automáticos.">
+      <label title="Reescribe la petición para saltar de una vez. Si Shodan no lo admite, vuelve a los clics automáticos.">
         <input type="checkbox" class="sp-direct">Directo</label>
       <span class="sp-msg"></span>`;
     const input = box.querySelector('input[type=number]');
@@ -166,7 +166,7 @@
     };
     go.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); run(); });
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); run(); } });
-    // Evitar que la web capture los eventos de nuestro cuadro
+    // Evitar que Shodan capture los eventos de nuestro cuadro
     ['click', 'mousedown', 'keyup', 'keypress', 'submit'].forEach((ev) =>
       box.addEventListener(ev, (e) => e.stopPropagation()));
     return box;

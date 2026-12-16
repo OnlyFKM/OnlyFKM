@@ -1,6 +1,6 @@
-// Se ejecuta en el contexto de la propia página (world: MAIN).
+// Se ejecuta en el contexto de la propia página de Shodan (world: MAIN).
 // Modo "salto directo": cuando content.js lo arma, la siguiente petición de
-// paginación que haga la web (al pulsar ">" una vez) se reescribe para pedir
+// paginación que haga Shodan (al pulsar ">" una vez) se reescribe para pedir
 // directamente la página destino en lugar de la siguiente.
 (() => {
   if (window.__spInterceptor) return;
