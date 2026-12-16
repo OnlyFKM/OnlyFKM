@@ -99,7 +99,7 @@
 
   async function jump(target, ui) {
     let p = readPager();
-    if (!p) return ui.msg('No encuentro el paginador');
+    if (!p) return ui.msg('No encuentro el paginador de Shodan');
     target = Math.max(1, Math.min(p.total, target));
     if (target === p.cur) return ui.msg('Ya estás ahí');
     running = true; cancel = false; ui.busy(true);
@@ -113,13 +113,13 @@
         const r = res && (await res.result);
         const after = await waitChange(p.cur);
         if (r && r.ok) {
-          console.info('[Salto de páginas] Petición reescrita:', r.detail);
+          console.info('[Salto de páginas Shodan] Petición reescrita:', r.detail);
           const shown = after ? after.cur : '?';
           return ui.msg(shown === target ? `✓ Página ${target}` : `Datos de pág. ${target} (contador: ${shown})`);
         }
-        ui.msg('Directo no disponible, uso clics…');
+        ui.msg('Shodan no admite el salto directo, uso clics…');
         p = after || readPager();
-        if (!p) return ui.msg('Paginador perdido');
+        if (!p) return ui.msg('Se ha perdido el paginador de Shodan');
       }
 
       while (p.cur !== target && !cancel) {
@@ -128,7 +128,7 @@
         const before = p.cur;
         btn.click();
         const np = await waitChange(before);
-        if (!np) { ui.msg(`Sin respuesta en pág. ${before}`); return; }
+        if (!np) { ui.msg(`Shodan no responde en pág. ${before}`); return; }
         p = np;
         ui.msg(`${p.cur} → ${target}`);
       }
