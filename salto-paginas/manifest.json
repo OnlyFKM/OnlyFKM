@@ -5,14 +5,14 @@
   "description": "Añade un campo 'Ir a página' a los paginadores de Shodan (tipo '67 de 196') y salta automáticamente.",
   "content_scripts": [
     {
-      "matches": ["*://*.shodan.io/*", "file:///*"],
+      "matches": ["*://*.shodan.io/*"],
       "js": ["interceptor.js"],
       "run_at": "document_start",
       "world": "MAIN",
       "all_frames": true
     },
     {
-      "matches": ["*://*.shodan.io/*", "file:///*"],
+      "matches": ["*://*.shodan.io/*"],
       "js": ["content.js"],
       "css": ["content.css"],
       "run_at": "document_idle",
